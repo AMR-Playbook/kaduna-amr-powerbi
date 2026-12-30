@@ -23,6 +23,13 @@ for (const [name, width, height] of [["phone", 360, 740], ["computer", 1280, 900
   for (const f of ["index.html#antibiogram", "index.html#first", "index.html#management", "evidence.html"]) {
     await page.goto("about:blank");
     await page.goto(url(f));
+    // Devices have different fonts, so also check with text about 10% wider.
+    if (name === "phone") {
+      const wide = await page.addStyleTag({ content: "body *{letter-spacing:.05em!important}" });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(over <= 0, `${f} is ${over}px too wide with a wide font`);
+      await wide.evaluate(x => x.remove());
+    }
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(extra <= 0, `${f} is ${extra}px too wide at ${width}px`);
     const banner = await page.locator(".banner").innerText(), body = await page.locator("body").innerText();

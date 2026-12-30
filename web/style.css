@@ -8,7 +8,7 @@ header,main,footer{max-width:1240px;margin:0 auto;padding:0 1rem}
 h1{font-size:1.5rem;margin:1.1rem 0 .2rem}h2{font-size:1.25rem;margin:.2rem 0 .3rem}h3{font-size:1rem;margin:1.4rem 0 .5rem}
 p{margin:.4rem 0;max-width:75ch}.soft{color:var(--soft);font-size:.92rem}
 nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0;padding-bottom:.2rem}
-nav a{flex:none;padding:.55rem .85rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;color:var(--navy);text-decoration:none;font-weight:600}
+nav a{flex:0 1 auto;padding:.55rem .85rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;color:var(--navy);text-decoration:none;font-weight:600}
 nav a[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
 a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
@@ -17,6 +17,7 @@ select{display:block;width:100%;min-height:44px;margin-top:.2rem;padding:.4rem;f
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1rem;margin:0 0 1rem}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
+@media(max-width:420px){.card{padding:.75rem}main th,main td{padding:.4rem .25rem;overflow-wrap:anywhere}}
 caption{text-align:left;color:var(--soft);padding-bottom:.4rem}
 th,td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -42,7 +43,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .Access{background:#3f9c62}.Watch{background:#e0a82e}.Reserve{background:#c94b40}
 .tag{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid currentColor;border-radius:1rem;padding:0 .5rem;background:#fff}
 .tag.Access{color:#17603a;background:#fff}.tag.Watch{color:#7a5200;background:#fff}.tag.Reserve{color:#9c1c1c;background:#fff}
-.two{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.two .card{margin:0}
+.two{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.two .card{margin:0}
 .big{font-size:2.1rem;font-weight:800;line-height:1.1;margin:.2rem 0}
 .wide{display:none}
 svg text{font:12px system-ui,sans-serif;fill:var(--soft)}
