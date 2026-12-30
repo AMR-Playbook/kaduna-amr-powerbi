@@ -1,0 +1,15 @@
+{
+  "name": "Kaduna AMR Watch",
+  "dataColors": ["#1F5FA8", "#3F9C62", "#E0A82E", "#C94B40", "#6B7280", "#7A4FA3", "#1F3A5F", "#0E7C86"],
+  "background": "#FFFFFF",
+  "foreground": "#17212B",
+  "tableAccent": "#1F3A5F",
+  "good": "#3F9C62",
+  "neutral": "#E0A82E",
+  "bad": "#C94B40",
+  "textClasses": {
+    "label": { "fontSize": 11, "fontFace": "Segoe UI", "color": "#17212B" },
+    "title": { "fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#17212B" },
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#1F3A5F" }
+  }
+}

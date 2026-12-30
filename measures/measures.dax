@@ -1,0 +1,60 @@
+// Measures for Kaduna AMR Watch. Home > Enter data > an empty table named _Measures,
+// then New measure for each. Not yet run in Power BI Desktop: see validation.md.
+
+// ---- Core ----
+Tests = COUNTROWS ( ast_results )
+Resistant = CALCULATE ( [Tests], ast_results[result] = "R" )
+Susceptible = CALCULATE ( [Tests], ast_results[result] = "S" )
+Pct Resistant = DIVIDE ( [Resistant], [Tests] )
+Pct Susceptible = DIVIDE ( [Susceptible], [Tests] )
+Isolates = DISTINCTCOUNT ( ast_results[isolate_id] )
+MDR Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( isolates ), isolates[mdr_flag] = "Yes" ),
+    COUNTROWS ( isolates )
+)
+
+// ---- Small-sample guard. Use these in visuals, not the raw percentages. ----
+Small Sample = IF ( [Tests] > 0 && [Tests] < 30, 1, 0 )
+Shown Pct Susceptible = IF ( [Tests] >= 30, [Pct Susceptible] )
+Shown Pct Resistant = IF ( [Tests] >= 30, [Pct Resistant] )
+Shown MDR Rate = IF ( COUNTROWS ( isolates ) >= 30, [MDR Rate] )
+Cell Label =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [Tests] ), BLANK (),
+    [Tests] < 30, "— (" & [Tests] & ")",
+    FORMAT ( [Pct Susceptible], "0%" ) & " (" & [Tests] & ")"
+)
+Cell Colour =
+VAR Shown = ROUND ( [Pct Susceptible], 2 )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( [Tests] ), "#FFFFFF",
+        [Tests] < 30, "#D9DDE3",
+        Shown >= 0.8, "#C6E8D0",
+        Shown >= 0.6, "#FBE6AD",
+        "#F6C0BA"
+    )
+
+// ---- Tooltips ----
+First Date = MIN ( ast_results[collection_date] )
+Last Date = MAX ( ast_results[collection_date] )
+
+// ---- Which antibiotic first ----
+// Some drugs are tested only on certain bacteria. This is the share of the chosen
+// isolates that were tested against the drug.
+Tested Share = DIVIDE ( [Isolates], CALCULATE ( [Isolates], REMOVEFILTERS ( dim_antibiotic ) ) )
+Page Title =
+"What worked for: "
+    & SELECTEDVALUE ( dim_specimen[specimen], "all specimens" ) & " · "
+    & SELECTEDVALUE ( dim_ward[ward], "all wards" ) & " · "
+    & SELECTEDVALUE ( dim_hospital[hospital_code], "all hospitals" ) & " · "
+    & SELECTEDVALUE ( 'Date'[Year], "all years" )
+
+// ---- Management ----
+Avg Turnaround = AVERAGE ( isolates[turnaround_days] )
+P90 Turnaround = PERCENTILE.INC ( isolates[turnaround_days], 0.9 )
+Age Completeness = DIVIDE ( COUNT ( isolates[age_years] ), COUNTROWS ( isolates ) )
+Tests Last Year = CALCULATE ( [Tests], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
