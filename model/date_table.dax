@@ -1,0 +1,12 @@
+// Modeling > New table. Expect 2,557 rows.
+Date = CALENDAR ( DATE ( 2020, 1, 1 ), DATE ( 2026, 12, 31 ) )
+
+// Then select the Date table and add these with New column, one at a time.
+Year = YEAR ( 'Date'[Date] )
+Quarter = "Q" & QUARTER ( 'Date'[Date] )
+Month No = MONTH ( 'Date'[Date] )
+Month = FORMAT ( 'Date'[Date], "MMM" )
+Year Month = FORMAT ( 'Date'[Date], "yyyy-MM" )
+
+// Column tools > Sort by column: Month by Month No.
+// Table tools > Mark as date table: Date.
