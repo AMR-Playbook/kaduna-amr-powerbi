@@ -6,6 +6,36 @@ Power BI data model, measures and reports for Kaduna AMR Watch. This is where ev
 
 ---
 
+## Status
+
+| Part | State |
+|---|---|
+| [Web report](web/) with the antibiogram, "which antibiotic first", management and evidence pages | Works today, on a phone and a computer |
+| Data model, date table, measures, theme and [build guide](docs/build-guide.md) | Written. **Not yet opened in Power BI Desktop.** |
+| [Expected value for every measure](measures/validation.md) | Worked out in SQL. The Power BI column is empty. |
+| Power BI report (`.pbix`) | Not built. It needs a Windows computer with Power BI Desktop. |
+| [Test with two people who do not work in data](design/user-test-script.md) | Not run. The script is ready. |
+
+![The synthetic antibiogram in the web report](docs/web-antibiogram.png)
+
+**Open the web report:** clone this repository and open `web/index.html` in a browser. It needs no server and no internet.
+
+**Refresh it** after a run of [kaduna-amr-python](https://github.com/AMR-Playbook/kaduna-amr-python):
+
+```bash
+python3 web/update_data.py ../kaduna-amr-python/reports/dashboard_data.json
+```
+
+**Check it:**
+
+```bash
+python3 tests/check_validation.py
+npm install --no-save --no-package-lock playwright && npx playwright install chromium
+node tests/web_check.mjs
+```
+
+---
+
 ## The audience decides the design
 
 A doctor on a ward round, often on a phone, often with poor connectivity, has about ten seconds. If the screen cannot be read in that time it will not be used, and every other repository in this organisation was wasted effort.
@@ -36,6 +66,8 @@ flowchart TD
     style F fill:#1f3a5f,stroke:#1f3a5f,color:#ffffff
     style M fill:#b8860b,stroke:#b8860b,color:#ffffff
 ```
+
+The full model, with a second fact table for facts about isolates, is in [model/README.md](model/README.md).
 
 ---
 

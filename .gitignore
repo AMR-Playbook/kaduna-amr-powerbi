@@ -8,3 +8,6 @@
 
 # Secrets
 .env
+
+# Installed only to run tests/web_check.mjs
+node_modules/
